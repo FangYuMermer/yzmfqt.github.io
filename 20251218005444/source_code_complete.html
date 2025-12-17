@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完整源代码展示 - 给宝子的小窝</title>
+    <style>
+        body {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: #1a1a1a;
+            color: #f0f0f0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .file-section {
+            margin: 40px 0;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .file-header {
+            background: #2d2d2d;
+            padding: 15px 20px;
+            border-bottom: 1px solid #333;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .file-content {
+            background: #1e1e1e;
+            padding: 20px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            font-size: 12px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .file-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .file-content::-webkit-scrollbar-track {
+            background: #2d2d2d;
+        }
+        .file-content::-webkit-scrollbar-thumb {
+            background: #555;
+            border-radius: 4px;
+        }
+        .nav-links {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-radius: 5px;
+            z-index: 1000;
+        }
+        .nav-links a {
+            color: #4CAF50;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        .nav-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-links">
+        <a href="#index-html">index.html</a>
+        <a href="#styles-css">styles.css</a>
+        <a href="#script-js">script.js</a>
+    </div>
+
+    <h1 style="color: #4CAF50; text-align: center; margin-bottom: 40px;">🌸 给宝子的小窝 - 完整源代码 🌸</h1>
+
+    <div class="file-section" id="index-html">
+        <div class="file-header">📄 index.html</div>
+        <div class="file-content" id="index-content"></div>
+    </div>
+
+    <div class="file-section" id="styles-css">
+        <div class="file-header">🎨 styles.css</div>
+        <div class="file-content" id="styles-content"></div>
+    </div>
+
+    <div class="file-section" id="script-js">
+        <div class="file-header">⚡ script.js</div>
+        <div class="file-content" id="script-content"></div>
+    </div>
+
+    <script>
+        // 加载所有源代码文件
+        async function loadSourceCode() {
+            try {
+                // 加载 index.html
+                const indexResponse = await fetch('index.html');
+                const indexText = await indexResponse.text();
+                document.getElementById('index-content').textContent = indexText;
+
+                // 加载 styles.css
+                const stylesResponse = await fetch('styles.css');
+                const stylesText = await stylesResponse.text();
+                document.getElementById('styles-content').textContent = stylesText;
+
+                // 加载 script.js
+                const scriptResponse = await fetch('script.js');
+                const scriptText = await scriptResponse.text();
+                document.getElementById('script-content').textContent = scriptText;
+
+            } catch (error) {
+                console.error('加载源代码失败:', error);
+                document.body.innerHTML += '<div style="color: red; text-align: center; margin-top: 50px;">❌ 无法加载源代码文件，请确保所有文件都在同一目录下</div>';
+            }
+        }
+
+        // 页面加载时获取源代码
+        loadSourceCode();
+    </script>
+</body>
+</html>
